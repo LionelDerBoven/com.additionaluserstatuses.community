@@ -807,6 +807,85 @@ test('everyone out stays silent when only the count changed', async () => {
   assert.strictEqual(events.everyoneLeft, 0, 'the count shrank, nobody left');
 });
 
+test('everyone out still fires when the last person leaves and drops out of the count together', async () => {
+  // A guest Flow marking a guest away and immediately disabling the account -
+  // or a departing resident turning on vacation in the same moment - drops the
+  // person from `counted` inside the same poll. They were counted and at home
+  // on the previous pass and really did leave, so the house is now empty.
+  const status = fakeStatus([user('owner', false), user('guest', true)]);
+  status.counted = ['owner', 'guest'];
+  status.getCountedUsers = async function getCountedUsers() {
+    return this.users.filter((u) => this.counted.includes(u.id));
+  };
+
+  const { watcher, events } = makeWatcher(status);
+  await watcher.check({ silent: true });
+
+  status.users = [user('owner', false), user('guest', false)];
+  status.counted = ['owner'];
+  await watcher.check();
+
+  assert.strictEqual(events.everyoneLeft, 1, 'guest left and emptied the house');
+
+  await watcher.check();
+  assert.strictEqual(events.everyoneLeft, 1, 'fires once, not again on the next poll');
+});
+
+test('everyone out stays silent when a counted user drops out while still indoors', async () => {
+  // The guard the fix above must not weaken: disabling or excluding somebody
+  // who is still marked present is not a departure.
+  const status = fakeStatus([user('owner', false), user('guest', true)]);
+  status.counted = ['owner', 'guest'];
+  status.getCountedUsers = async function getCountedUsers() {
+    return this.users.filter((u) => this.counted.includes(u.id));
+  };
+
+  const { watcher, events } = makeWatcher(status);
+  await watcher.check({ silent: true });
+
+  status.counted = ['owner'];
+  await watcher.check();
+
+  assert.strictEqual(events.everyoneLeft, 0, 'guest is still marked present');
+});
+
+test('everyone out stays silent when an uncounted user leaves as an indoor counted user drops out', async () => {
+  // Checking lastAtHome (counted users only) rather than lastPresent (all users)
+  // ensures an uncounted account leaving cannot mask a counted user being
+  // dropped while still indoors.
+  const status = fakeStatus([user('owner', false), user('partner', true), user('tablet', true)]);
+  status.counted = ['owner', 'partner'];
+  status.getCountedUsers = async function getCountedUsers() {
+    return this.users.filter((u) => this.counted.includes(u.id));
+  };
+
+  const { watcher, events } = makeWatcher(status);
+  await watcher.check({ silent: true });
+
+  status.users = [user('owner', false), user('partner', true), user('tablet', false)];
+  status.counted = ['owner'];
+  await watcher.check();
+
+  assert.strictEqual(events.everyoneLeft, 0, 'tablet did not count, and partner never left');
+});
+
+test('everyone out stays silent when a guest leaves and is disabled while a resident is still home', async () => {
+  const status = fakeStatus([user('owner', true), user('guest', true)]);
+  status.counted = ['owner', 'guest'];
+  status.getCountedUsers = async function getCountedUsers() {
+    return this.users.filter((u) => this.counted.includes(u.id));
+  };
+
+  const { watcher, events } = makeWatcher(status);
+  await watcher.check({ silent: true });
+
+  status.users = [user('owner', true), user('guest', false)];
+  status.counted = ['owner'];
+  await watcher.check();
+
+  assert.strictEqual(events.everyoneLeft, 0, 'owner is still home');
+});
+
 test('somebody coming home from vacation still counts as arriving', async () => {
   const status = fakeStatus([user('a', true), user('b', false)]);
   const { watcher, events } = makeWatcher(status);

@@ -133,5 +133,10 @@
     "en": "Four sleep cards now read as a plain sentence, such as 'The last person goes to sleep'.",
     "nl": "De Engelse titels van vier slaapkaarten lezen nu als een gewone zin, zoals 'The last person goes to sleep'.",
     "fr": "Les titres anglais de quatre cartes de sommeil se lisent désormais comme une phrase simple, par exemple « The last person goes to sleep »."
+  },
+  "2.3.4": {
+    "en": "Fixes 'Everyone is out' staying silent when the last person at home leaves and stops being counted in the same moment - for example a Flow that marks a guest user as away and immediately disables the account, or turns on a vacation status at the same time.",
+    "nl": "Lost op dat 'Iedereen is weg' stil bleef wanneer de laatste persoon thuis vertrok en op hetzelfde moment niet meer meetelde - bijvoorbeeld een Flow die een gastgebruiker als afwezig markeert en het account meteen uitschakelt, of tegelijk een vakantiestatus aanzet.",
+    "fr": "Corrige « Tout le monde est parti », qui restait silencieux lorsque la dernière personne à la maison partait et cessait d'être comptée au même instant - par exemple un Flow qui marque un utilisateur invité comme absent et désactive aussitôt le compte, ou active un statut de vacances en même temps."
   }
 }
