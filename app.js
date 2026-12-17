@@ -44,7 +44,7 @@ class AdditionalUserStatusesApp extends Homey.App {
 
     this.registerFlowCards();
     this.wireStatusTriggers();
-    this.watchLogSettings();
+    this.watchSettings();
 
     // Not awaited, for the same reason the watcher is not: a slow Homey should
     // delay the tag values, not hold up the app.
@@ -79,14 +79,21 @@ class AdditionalUserStatusesApp extends Homey.App {
   async onUninit() {
     if (this.watcher) this.watcher.stop();
     if (this.eventLog) await this.eventLog.stop();
+    if (this.api) this.api.destroy();
   }
 
   /**
-   * The log settings apply the moment they are ticked, so the app has to notice
-   * rather than wait for anything to be saved.
+   * Settings changes apply the moment they are saved, so the app has to notice
+   * rather than wait for a restart or the next presence event.
    */
-  watchLogSettings() {
+  watchSettings() {
     this.homey.settings.on('set', (key) => {
+      if (key === 'excluded_user_ids') {
+        // Unticking or re-ticking a user changes who counts in the global tags.
+        this.tokens.refresh().catch((err) => this.error(err.message));
+        return;
+      }
+
       if (key !== 'log_persist') return;
 
       const persist = this.homey.settings.get('log_persist') === true;
@@ -277,9 +284,9 @@ class AdditionalUserStatusesApp extends Homey.App {
 
     const userHasStatus = this.homey.flow.getConditionCard('user_has_status');
     userHasStatus.registerRunListener(async (args) => {
-      if (!args.status?.id) throw new Error(this.homey.__('error.no_status'));
+      const store = this.storeFor(args.status?.id);
       const user = await this.requireUser(args.user);
-      return this.statuses.has(args.status.id, user.id);
+      return store.has(user.id);
     });
     userHasStatus.registerArgumentAutocompleteListener('status', async (query) => this.autocompleteStatuses(query));
     userHasStatus.registerArgumentAutocompleteListener('user', async (query) => this.autocompleteUsers(query));
@@ -584,6 +591,15 @@ class AdditionalUserStatusesApp extends Homey.App {
       for (const status of this.statuses.list()) {
         live.add(status.id);
         this.subscribeToStatus(status.id);
+
+        // A newly created status starts held by nobody; seeding its edge lets
+        // going straight to everyone holding it (set_status_all, or a one-user
+        // household) fire 'everyone has it' on the very first change.
+        const store = this.statuses.store(status.id);
+        const held = store && typeof store.getIds === 'function' ? store.getIds().length : 0;
+        if (!this.statusEdges.has(status.id) && held === 0) {
+          this.statusEdges.set(status.id, { everyone: false, nobody: true });
+        }
       }
 
       // A deleted status leaves its household-wide edge behind otherwise, and

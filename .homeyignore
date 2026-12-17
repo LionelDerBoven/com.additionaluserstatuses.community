@@ -8,3 +8,4 @@ test/
 tools/
 package-lock.json
 README.md
+.homeyreview.md

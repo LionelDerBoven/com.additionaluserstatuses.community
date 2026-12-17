@@ -357,6 +357,105 @@ test('a tile that cannot be re-checked does not stop the others or the event', a
   assert.ok(app.errored.some((line) => line.includes('boom')));
 });
 
+test('adding a new custom status seeds its edge so everyone-has-it fires on the first set', async () => {
+  let statuses = [{ id: 'vacation', name: 'Vacation' }];
+  const holders = new Set();
+  const store = {
+    listenerCount: () => 0,
+    on: () => {},
+    getIds: () => [...holders],
+    has: (id) => holders.has(id),
+  };
+  const registry = new EventEmitter();
+  registry.list = () => statuses;
+  registry.get = (id) => statuses.find((s) => s.id === id) || null;
+  registry.store = () => store;
+
+  const { app } = makeApp({
+    homey: { drivers: { getDriver: () => ({ getDevices: () => [] }) } },
+    app: { statuses: registry },
+  });
+  const fired = stubTriggerCards(app);
+
+  app.wireStatusTriggers();
+  statuses = [{ id: 'vacation', name: 'Vacation' }, { id: 'wfh', name: 'Working from home' }];
+  registry.emit('statuses-changed');
+
+  assert.deepStrictEqual(app.statusEdges.get('wfh'), { everyone: false, nobody: true });
+
+  holders.add(ALICE.id);
+  await app.onStatusChanged('wfh', { added: [ALICE.id], removed: [] });
+
+  assert.ok(
+    fired.some(([name, , state]) => name === 'triggerEveryoneStatusStarted' && state.statusId === 'wfh'),
+    'everyone_status_started fires when the brand-new status is given to everyone',
+  );
+});
+
+test('user_has_status refuses a deleted status instead of silently returning false', async () => {
+  const store = { has: (id) => id === ALICE.id };
+  const { app } = makeApp({
+    app: {
+      vacation: {},
+      statuses: {
+        store: (id) => (id === 'wfh' ? store : null),
+      },
+    },
+  });
+  const listeners = registerCards(app);
+
+  assert.strictEqual(await listeners.user_has_status({ status: { id: 'wfh' }, user: { id: ALICE.id } }), true);
+  await assert.rejects(
+    () => listeners.user_has_status({ status: { id: 'gone' }, user: { id: ALICE.id } }),
+    /error\.no_such_status/,
+  );
+  await assert.rejects(
+    () => listeners.user_has_status({ status: {}, user: { id: ALICE.id } }),
+    /^Error: error\.no_status$/,
+  );
+});
+
+test('changing excluded_user_ids refreshes the global Flow tokens', async () => {
+  const settings = new EventEmitter();
+  settings.get = () => undefined;
+  let refreshes = 0;
+
+  const { app } = makeApp({
+    homey: { settings },
+    app: {
+      tokens: {
+        refresh: async () => {
+          refreshes += 1;
+        },
+      },
+    },
+  });
+
+  app.watchSettings();
+  settings.emit('set', 'excluded_user_ids');
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.strictEqual(refreshes, 1);
+});
+
+test('onUninit destroys the HTTP client agent', async () => {
+  let destroyed = 0;
+  const { app } = makeApp({
+    app: {
+      watcher: { stop: () => {} },
+      eventLog: { stop: async () => {} },
+      api: {
+        destroy: () => {
+          destroyed += 1;
+        },
+      },
+    },
+  });
+
+  await app.onUninit();
+  assert.strictEqual(destroyed, 1);
+});
+
 // ---------------------------------------------------------------------------
 // Status device
 // ---------------------------------------------------------------------------

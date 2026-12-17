@@ -62,7 +62,7 @@
     "persist_off": "Le journal n'est plus conservé après un redémarrage.",
     "err_watcher": "Impossible de suivre les utilisateurs : __message__",
     "err_users": "Impossible de lire les utilisateurs Homey au démarrage : __message__",
-    "err_trigger": "Impossible de déclencher une carte de vacances : __message__",
+    "err_trigger": "Impossible de déclencher une carte de statut : __message__",
     "err_persist": "Impossible de modifier la conservation du journal : __message__",
     "not_counted": "non pris en compte",
     "on_vacation": "en vacances",

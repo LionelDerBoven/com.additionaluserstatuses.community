@@ -62,7 +62,7 @@
     "persist_off": "Log is no longer kept across restarts.",
     "err_watcher": "Could not start watching users: __message__",
     "err_users": "Could not read the Homey users at startup: __message__",
-    "err_trigger": "Could not fire a vacation trigger: __message__",
+    "err_trigger": "Could not fire a status trigger: __message__",
     "err_persist": "Could not change log persistence: __message__",
     "not_counted": "not counted",
     "on_vacation": "on vacation",

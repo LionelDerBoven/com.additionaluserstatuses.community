@@ -1,9 +1,9 @@
 {
   "id": "count_users",
   "title": {
-    "en": "The number of users … !{{is|is not}} … …",
-    "nl": "Het aantal gebruikers … !{{is|is niet}} … …",
-    "fr": "Le nombre d'utilisateurs … !{{est|n'est pas}} … …"
+    "en": "The number of users !{{is|is not}} a given count",
+    "nl": "Het aantal gebruikers !{{is|is niet}} een bepaald aantal",
+    "fr": "Le nombre d'utilisateurs !{{est|n'est pas}} un nombre donné"
   },
   "titleFormatted": {
     "en": "The number of users [[state]] !{{is|is not}} [[operator]] [[count]]",

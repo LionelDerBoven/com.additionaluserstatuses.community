@@ -1,9 +1,9 @@
 {
   "id": "count_status",
   "title": {
-    "en": "The number of users with the status … !{{is|is not}} … …",
-    "nl": "Het aantal gebruikers met de status … !{{is|is niet}} … …",
-    "fr": "Le nombre d'utilisateurs avec le statut … !{{est|n'est pas}} … …"
+    "en": "The number of users with a status !{{is|is not}} a given count",
+    "nl": "Het aantal gebruikers met een status !{{is|is niet}} een bepaald aantal",
+    "fr": "Le nombre d'utilisateurs avec un statut !{{est|n'est pas}} un nombre donné"
   },
   "titleFormatted": {
     "en": "The number of users with the status [[status]] !{{is|is not}} [[operator]] [[count]]",

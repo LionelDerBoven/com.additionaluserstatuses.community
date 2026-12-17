@@ -1,9 +1,9 @@
 {
   "id": "set_status_all",
   "title": {
-    "en": "Set … for everyone to …",
-    "nl": "Zet … voor iedereen op …",
-    "fr": "Définir … pour tout le monde sur …"
+    "en": "Set a status for everyone",
+    "nl": "Zet een status voor iedereen",
+    "fr": "Définir un statut pour tout le monde"
   },
   "titleFormatted": {
     "en": "Set [[status]] for everyone to [[state]]",

@@ -1,9 +1,9 @@
 {
   "id": "set_vacation_all",
   "title": {
-    "en": "Mark everyone as …",
-    "nl": "Markeer iedereen als …",
-    "fr": "Marquer tout le monde comme …"
+    "en": "Mark everyone as on vacation or returned",
+    "nl": "Markeer iedereen als op vakantie of terug",
+    "fr": "Marquer tout le monde comme en vacances ou de retour"
   },
   "titleFormatted": {
     "en": "Mark everyone as [[state]]",

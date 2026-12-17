@@ -1,9 +1,9 @@
 {
   "id": "set_status",
   "title": {
-    "en": "Set … for … to …",
-    "nl": "Zet … voor … op …",
-    "fr": "Définir … pour … sur …"
+    "en": "Set a status for a user",
+    "nl": "Zet een status voor een gebruiker",
+    "fr": "Définir un statut pour un utilisateur"
   },
   "titleFormatted": {
     "en": "Set [[status]] for [[user]] to [[state]]",
@@ -72,7 +72,7 @@
         {
           "id": "toggle",
           "title": {
-            "en": "the other way round",
+            "en": "toggled",
             "nl": "omgekeerd",
             "fr": "inversé"
           }

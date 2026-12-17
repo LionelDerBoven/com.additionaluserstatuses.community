@@ -22,7 +22,7 @@
       line-height: 1.5;
     }
 
-    .status-card {
+    .overview-card {
       background: #f4f6f9;
       border-left: 4px solid #3D5A96;
       padding: 12px 15px;
@@ -194,7 +194,7 @@
     }
 
     .status-card {
-      border: 1px solid var(--line);
+      border: 1px solid #e0e0e0;
       border-radius: 10px;
       padding: 14px 16px;
       margin-bottom: 12px;
@@ -364,6 +364,8 @@
     <button class="tab-btn" id="tab-btn-log" data-i18n="settings.tab_log">Log</button>
   </div>
 
+  <div id="error" class="error-card" style="display: none;"></div>
+
   <div class="tab-pane active" id="tab-settings">
 
   <h2 data-i18n="settings.title">Which users count as "everyone"?</h2>
@@ -377,9 +379,7 @@
     report where it is.
   </p>
 
-  <div id="error" class="error-card" style="display: none;"></div>
-
-  <div class="status-card">
+  <div class="overview-card">
     <div class="status-row">
       <span class="label" data-i18n="settings.everyone_home">Everyone is at home</span>
       <span id="verdict-home">&mdash;</span>

@@ -1,9 +1,9 @@
 {
   "id": "set_vacation",
   "title": {
-    "en": "Set the status of … to …",
-    "nl": "Zet de status van … op …",
-    "fr": "Définir le statut de … sur …"
+    "en": "Set the vacation status of a user",
+    "nl": "Zet de vakantiestatus van een gebruiker",
+    "fr": "Définir le statut de vacances d'un utilisateur"
   },
   "titleFormatted": {
     "en": "Set the status of [[user]] to [[state]]",
@@ -58,7 +58,7 @@
         {
           "id": "toggle",
           "title": {
-            "en": "the other way round",
+            "en": "toggled",
             "nl": "omgekeerd",
             "fr": "inversé"
           }

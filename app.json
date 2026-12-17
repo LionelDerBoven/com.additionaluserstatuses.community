@@ -886,9 +886,9 @@
       {
         "id": "count_status",
         "title": {
-          "en": "The number of users with the status … !{{is|is not}} … …",
-          "nl": "Het aantal gebruikers met de status … !{{is|is niet}} … …",
-          "fr": "Le nombre d'utilisateurs avec le statut … !{{est|n'est pas}} … …"
+          "en": "The number of users with a status !{{is|is not}} a given count",
+          "nl": "Het aantal gebruikers met een status !{{is|is niet}} een bepaald aantal",
+          "fr": "Le nombre d'utilisateurs avec un statut !{{est|n'est pas}} un nombre donné"
         },
         "titleFormatted": {
           "en": "The number of users with the status [[status]] !{{is|is not}} [[operator]] [[count]]",
@@ -971,9 +971,9 @@
       {
         "id": "count_users",
         "title": {
-          "en": "The number of users … !{{is|is not}} … …",
-          "nl": "Het aantal gebruikers … !{{is|is niet}} … …",
-          "fr": "Le nombre d'utilisateurs … !{{est|n'est pas}} … …"
+          "en": "The number of users !{{is|is not}} a given count",
+          "nl": "Het aantal gebruikers !{{is|is niet}} een bepaald aantal",
+          "fr": "Le nombre d'utilisateurs !{{est|n'est pas}} un nombre donné"
         },
         "titleFormatted": {
           "en": "The number of users [[state]] !{{is|is not}} [[operator]] [[count]]",
@@ -1365,9 +1365,9 @@
       {
         "id": "set_status",
         "title": {
-          "en": "Set … for … to …",
-          "nl": "Zet … voor … op …",
-          "fr": "Définir … pour … sur …"
+          "en": "Set a status for a user",
+          "nl": "Zet een status voor een gebruiker",
+          "fr": "Définir un statut pour un utilisateur"
         },
         "titleFormatted": {
           "en": "Set [[status]] for [[user]] to [[state]]",
@@ -1436,7 +1436,7 @@
               {
                 "id": "toggle",
                 "title": {
-                  "en": "the other way round",
+                  "en": "toggled",
                   "nl": "omgekeerd",
                   "fr": "inversé"
                 }
@@ -1448,9 +1448,9 @@
       {
         "id": "set_status_all",
         "title": {
-          "en": "Set … for everyone to …",
-          "nl": "Zet … voor iedereen op …",
-          "fr": "Définir … pour tout le monde sur …"
+          "en": "Set a status for everyone",
+          "nl": "Zet een status voor iedereen",
+          "fr": "Définir un statut pour tout le monde"
         },
         "titleFormatted": {
           "en": "Set [[status]] for everyone to [[state]]",
@@ -1509,9 +1509,9 @@
       {
         "id": "set_vacation",
         "title": {
-          "en": "Set the status of … to …",
-          "nl": "Zet de status van … op …",
-          "fr": "Définir le statut de … sur …"
+          "en": "Set the vacation status of a user",
+          "nl": "Zet de vakantiestatus van een gebruiker",
+          "fr": "Définir le statut de vacances d'un utilisateur"
         },
         "titleFormatted": {
           "en": "Set the status of [[user]] to [[state]]",
@@ -1566,7 +1566,7 @@
               {
                 "id": "toggle",
                 "title": {
-                  "en": "the other way round",
+                  "en": "toggled",
                   "nl": "omgekeerd",
                   "fr": "inversé"
                 }
@@ -1578,9 +1578,9 @@
       {
         "id": "set_vacation_all",
         "title": {
-          "en": "Mark everyone as …",
-          "nl": "Markeer iedereen als …",
-          "fr": "Marquer tout le monde comme …"
+          "en": "Mark everyone as on vacation or returned",
+          "nl": "Markeer iedereen als op vakantie of terug",
+          "fr": "Marquer tout le monde comme en vacances ou de retour"
         },
         "titleFormatted": {
           "en": "Mark everyone as [[state]]",

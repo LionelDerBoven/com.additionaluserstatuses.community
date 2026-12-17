@@ -149,6 +149,7 @@ test('the real request presents the token as a Bearer credential', async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
 
+  let api;
   try {
     const homey = {
       __: translate,
@@ -158,12 +159,13 @@ test('the real request presents the token as a Bearer credential', async () => {
       },
     };
 
-    const api = new HomeyUsersApi({ homey });
+    api = new HomeyUsersApi({ homey });
     assert.deepStrictEqual(await api.getUsers(), USERS);
 
     assert.strictEqual(seen.auth, 'Bearer abc123', 'a bare token is rejected by Homey as "Invalid Session"');
     assert.strictEqual(seen.url, '/api/manager/users/user');
   } finally {
+    if (api) api.destroy();
     await new Promise((resolve) => server.close(resolve));
   }
 });
@@ -177,8 +179,9 @@ test('the real request surfaces a non-2xx status from the server', async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
 
+  let api;
   try {
-    const api = new HomeyUsersApi({
+    api = new HomeyUsersApi({
       homey: {
         __: translate,
         api: {
@@ -189,6 +192,7 @@ test('the real request surfaces a non-2xx status from the server', async () => {
     });
     await assert.rejects(() => api.getUsers(), /error\.api_status \{"status":500\}/);
   } finally {
+    if (api) api.destroy();
     await new Promise((resolve) => server.close(resolve));
   }
 });
@@ -220,8 +224,9 @@ test('an oversized answer is refused as unreadable, in the user\'s language', as
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
 
+  let api;
   try {
-    const api = new HomeyUsersApi({
+    api = new HomeyUsersApi({
       homey: {
         __: translate,
         api: {
@@ -232,6 +237,7 @@ test('an oversized answer is refused as unreadable, in the user\'s language', as
     });
     await assert.rejects(() => api.getUsers(), /^Error: error\.api_unreadable$/);
   } finally {
+    if (api) api.destroy();
     await new Promise((resolve) => server.close(resolve));
   }
 });
